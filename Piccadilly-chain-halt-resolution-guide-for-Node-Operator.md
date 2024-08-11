@@ -42,25 +42,14 @@ done
 ```
 # Steps for Autonity client running using docker
 
-- Ensure that `DOCKER-USER` chain exists, and run below command to create it. 
+- Add firewall in DOCKER_USER chain to block incoming traffic from the list of IPs and savieEnsure that `DOCKER-USER` chain exists, and run below command to create it. 
 ```
-# Create a custom `DOCKER_USER` chain if not present already
-sudo iptables -N DOCKER-USER
-
-# Insert a new rule in the `INPUT` chain to pass the packets to the `DOCKER_USER` chain
-sudo iptables -I INPUT -j DOCKER-USER
-
-# Add rules to block traffic
-export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71"
-sudo iptables -I DOCKER-USER 1 -j DROP -s $IPs
-
-# Save the ip table
-sudo netfilter-persistent save
+sudo iptables -N DOCKER-USER 2>/dev/null || true && sudo iptables -I INPUT -j DOCKER-USER && export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I DOCKER-USER 1 -s $ip -j DROP; done; && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
 
 ```
 - Confirm the rules are added properly in the `DOCKER-USER` chain, also do the test by running the above  `ping-test.sh` script from inside 
 the docker container
 
 ```
-sudo iptables -L  -n  -v
+sudo iptables -L  DOCKER_USER -n  -v
 ```
