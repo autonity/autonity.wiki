@@ -1,0 +1,63 @@
+# Steps for Autonity client running as systemd service (Debian, Ubuntu)
+- Add firewall by using below commands to block incoming traffic from the validators not responded to comms.
+```
+export IPs="51.79.77.103,94.130.143.122,188.241.240.197,213.199.58.9,88.99.94.149,34.89.21.71"
+
+sudo iptables -I INPUT 1 -s $IPs -j DROP
+
+# Install netfilter if not already installed and then run below to save the tables
+sudo netfilter-persistent save 
+
+# To confirm that IP tables are updated correctly, run below
+
+sudo iptables -L  -n  -v 
+```
+- Run the below `ping-test.sh` script to test connections, it should return `not reachable` for all the IPs if the iptable rules are correctly applied
+```
+#!/bin/bash
+
+# List of IP addresses to ping
+IP_LIST=(
+    "51.79.77.103"
+    "94.130.143.122"
+    "188.241.240.197"
+    "213.199.58.9"
+    "88.99.94.149"
+    "34.89.21.71"
+)
+
+# Ping each IP address
+for IP in "${IP_LIST[@]}"; do
+    echo "Pinging IP: $IP"
+    if ping -c 4 "$IP" &> /dev/null; then
+        echo "Success: $IP is reachable."
+    else
+        echo "Failure: $IP is not reachable."
+    fi
+    echo
+done
+```
+# Steps for Autonity client running docker
+
+- Ensure that `DOCKER-USER` chain exists, and run below command to create it. 
+```
+# Create a custom `DOCKER_USER` chain if not present already
+sudo iptables -N DOCKER-USER
+
+# Insert a new rule in the `INPUT` chain to pass the packets to the `DOCKER_USER` chain
+sudo iptables -I INPUT -j DOCKER-USER
+
+# Add rules to block traffic
+export IPs="51.79.77.103,94.130.143.122,188.241.240.197,213.199.58.9,88.99.94.149,34.89.21.71"
+sudo iptables -I DOCKER-USER 1 -j DROP -s $IPs
+
+# Save the ip table
+sudo netfilter-persistent save
+
+```
+- Confirm the rules are added properly in the `DOCKER-USER` chain, also do the test by running the above  `ping-test.sh` script from inside 
+the docker container
+
+```
+sudo iptables -L  -n  -v
+```
