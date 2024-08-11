@@ -1,5 +1,5 @@
 # Steps for Autonity client running as systemd service (Debian, Ubuntu)
-- Add firewall by using below commands to block incoming traffic from the validators not responded to comms.
+- Add firewall rules by using below commands to block incoming traffic from the validators not responded to comms.
 ```
 export IPs="51.79.77.103,94.130.143.122,188.241.240.197,213.199.58.9,88.99.94.149,34.89.21.71"
 
