@@ -1,25 +1,29 @@
 # Steps for Autonity client running as systemd service (Debian, Ubuntu)
-- Add firewall rules by using below commands to block incoming traffic from the validators not responded to comms.
+- Add firewall by using below commands to block incoming traffic from the validators not responded to comms.
 ```
-export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71"
-
-sudo iptables -I INPUT 1 -s $IPs -j DROP
-
-# Install netfilter if not already installed and then run below to save the tables
-sudo netfilter-persistent save 
+# This command adds a firewall rule to block the incoming traffic from the IPs in the list.
+export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I INPUT 1 -s $ip -j DROP; done && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
 
 # To confirm that IP tables are updated correctly, run below
-
-sudo iptables -L  -n  -v 
+sudo iptables -L INPUT -n  -v 
 ```
-- Run the below `ping-test.sh` script to test connections, it should return `not reachable` for all the IPs if the iptable rules are correctly applied
+- Add firewall by using below commands to block incoming traffic from the validators not responded to comms.
+```
+# This command adds a firewall rule to block the outgoing traffic to the IPs in the list and saves the rules
+export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I OUTPUT 1 -s $ip -j DROP; done && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
+
+# To confirm that IP tables are updated correctly, run below
+sudo iptables -L OUTPUT -n  -v 
+```
+- Run the below `ping-test.sh` script to test incoming rules are correctly applied, it should return `not reachable` for all the IPs if the iptable rules are correctly applied
 ```
 #!/bin/bash
 
 # List of IP addresses to ping
 IP_LIST=(
     "51.79.77.103"
-    "109.123.248.143"
+    "94.130.143.122"
+    "188.241.240.197"
     "213.199.58.9"
     "88.99.94.149"
     "34.89.21.71"
@@ -36,7 +40,7 @@ for IP in "${IP_LIST[@]}"; do
     echo
 done
 ```
-# Steps for Autonity client running docker
+# Steps for Autonity client running using docker
 
 - Ensure that `DOCKER-USER` chain exists, and run below command to create it. 
 ```
