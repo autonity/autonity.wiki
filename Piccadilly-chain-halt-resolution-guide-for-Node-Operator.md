@@ -61,23 +61,3 @@ the docker container
 ```
 sudo iptables -L  -n  -v
 ```
-# Additional firewall rules for the next block leader
-- Block all incoming traffic on consensus(20203) and execution channels(30303)
-```
-# Block all incoming traffic on port 20203
-sudo iptables -I INPUT 1 --dport 20203 -j DROP
-
-# Block all incoming traffic on port 30303
-sudo iptables -I INPUT 1 --dport 30303 -j DROP
-
-```
-
-- Block all outgoing traffic on consensus(20203) and execution channels(30303)
-```
-# Block all outgoing traffic on port 20203
-sudo iptables -I OUTPUT 1 --dport 20203 -j DROP
-
-# Block all outgoing traffic on port 30303
-sudo iptables -I OUTPUT 1 --dport 30303 -j DROP
-
-```
