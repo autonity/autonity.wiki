@@ -1,7 +1,7 @@
 # Steps for Autonity client running as systemd service (Debian, Ubuntu)
 - Add firewall rules by using below commands to block incoming traffic from the validators not responded to comms.
 ```
-export IPs="51.79.77.103,94.130.143.122,188.241.240.197,213.199.58.9,88.99.94.149,34.89.21.71"
+export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71"
 
 sudo iptables -I INPUT 1 -s $IPs -j DROP
 
@@ -19,8 +19,7 @@ sudo iptables -L  -n  -v
 # List of IP addresses to ping
 IP_LIST=(
     "51.79.77.103"
-    "94.130.143.122"
-    "188.241.240.197"
+    "109.123.248.143"
     "213.199.58.9"
     "88.99.94.149"
     "34.89.21.71"
@@ -48,7 +47,7 @@ sudo iptables -N DOCKER-USER
 sudo iptables -I INPUT -j DOCKER-USER
 
 # Add rules to block traffic
-export IPs="51.79.77.103,94.130.143.122,188.241.240.197,213.199.58.9,88.99.94.149,34.89.21.71"
+export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71"
 sudo iptables -I DOCKER-USER 1 -j DROP -s $IPs
 
 # Save the ip table
