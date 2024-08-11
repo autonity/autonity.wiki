@@ -61,7 +61,7 @@ the docker container
 ```
 sudo iptables -L  -n  -v
 ```
-# Additional firewall rules for the next block leader-
+# Additional firewall rules for the next block leader
 - Block all incoming traffic on consensus(20203) and execution channels(30303)
 ```
 # Block all incoming traffic on port 20203
