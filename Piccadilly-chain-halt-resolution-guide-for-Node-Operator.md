@@ -90,3 +90,9 @@ the docker container
 ```
 sudo iptables -L  DOCKER-USER -n  -v
 ```
+
+- Use the host system's `cron` service to start the Docker container at the specified time.
+```
+0 9 15 8 4 docker start autonity_container
+```
+```
