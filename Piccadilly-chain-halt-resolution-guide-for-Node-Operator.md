@@ -38,7 +38,7 @@ for IP in "${IP_LIST[@]}"; do
     echo
 done
 ```
-- Define a [Systemd Timer Unit](https://manpages.ubuntu.com/manpages/focal/en/man5/systemd.timer.5.html) to start the service at a fixed point in the future (Note: time given as an example, exact time to be defined):
+- Define a [Systemd Timer Unit](https://man7.org/linux/man-pages/man5/systemd.timer.5.html) to start the Autonity service, at a fixed (`UTC`) point in the future, and ensuring NTP is synchronised with [time-sync.target](https://man7.org/linux/man-pages/man8/systemd-time-wait-sync.service.8.html),  (Note: time given as an example, exact time to be defined):
 
 For an existing Systemd service (`/etc/systemd/system/autonity.service`):
 ```
