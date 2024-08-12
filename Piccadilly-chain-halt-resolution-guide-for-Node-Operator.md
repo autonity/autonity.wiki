@@ -44,8 +44,8 @@ For an existing Systemd service (`/etc/systemd/system/autonity.service`):
 ```
 [Unit]
 Description=Autonity (Piccadilly)
-After=network.target
-Wants=network.target
+Requires=time-sync.target
+After=time-sync.target
 
 [Service]
 Restart=always
