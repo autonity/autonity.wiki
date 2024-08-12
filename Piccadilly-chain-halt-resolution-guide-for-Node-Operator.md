@@ -55,7 +55,7 @@ ExecStart=autonity --piccadilly # Include all additional flags specific for your
 WantedBy=default.target
 ```
 
-Define a timer unit to start at a future point (`/etc/systemd/system/autonity.timer`):
+Define a Systemd Timer Unit to start at a future point (`/etc/systemd/system/autonity.timer`):
 ```
 [Unit]
 Description=Run Autonity (Piccadilly) at 09:00 UTC on Thursday, 15 August 2024
