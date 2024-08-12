@@ -40,7 +40,7 @@ done
 ```
 - Define a [Systemd Timer Unit](https://manpages.ubuntu.com/manpages/focal/en/man5/systemd.timer.5.html) to start the service at a fixed point in the future (Note: time given as an example, exact time to be defined):
 
-For an existing Systemd service (`/etc/systemd/system/autonity.service`) :
+For an existing Systemd service (`/etc/systemd/system/autonity.service`):
 ```
 [Unit]
 Description=Autonity (Piccadilly)
@@ -59,6 +59,8 @@ Define a timer unit to start at a future point (`/etc/systemd/system/autonity.ti
 ```
 [Unit]
 Description=Run Autonity (Piccadilly) at 09:00 UTC on Thursday, 15 August 2024
+Requires=time-sync.target
+After=time-sync.target
 
 [Timer]
 OnCalendar=2024-08-15 09:00:00 UTC
