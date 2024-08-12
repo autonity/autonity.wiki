@@ -61,7 +61,7 @@ Define a timer unit to start at a future point (`/etc/systemd/system/autonity.ti
 Description=Run Autonity (Piccadilly) at 09:00 UTC on Thursday, 15 August 2024
 
 [Timer]
-OnCalendar=2024-08-12 15:30:00 UTC
+OnCalendar=2024-08-15 09:00:00 UTC
 Persistent=true
 
 [Install]
