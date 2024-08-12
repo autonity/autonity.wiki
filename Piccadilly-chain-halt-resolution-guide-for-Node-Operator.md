@@ -42,14 +42,9 @@ done
 ```
 # Steps for Autonity client running using docker
 
-- Add firewall in DOCKER_USER chain to block incoming traffic from the list of IPs and savieEnsure that `DOCKER-USER` chain exists, and run below command to create it. 
+- Add firewall in DOCKER_USER chain to block incoming/outgoing traffic from/to the list of IPs and savieEnsure that `DOCKER-USER` chain exists, and run below command to create it. 
 ```
-sudo iptables -N DOCKER-USER 2>/dev/null || true && sudo iptables -I INPUT -j DOCKER-USER && export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I DOCKER-USER 1 -s $ip -j DROP; done; && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
-
-```
-- Add firewall in DOCKER_USER chain to block outgoing traffic to the list of IPs and savieEnsure that `DOCKER-USER` chain exists, and run below command to create it.
-```
-sudo iptables -N DOCKER-USER 2>/dev/null || true && sudo iptables -I OUTPUT -j DOCKER-USER && export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I DOCKER-USER 1 -s $ip -j DROP; done && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
+sudo iptables -N DOCKER-USER 2>/dev/null || true && sudo iptables -I INPUT -j DOCKER-USER && sudo iptables -I OUTPUT -j DOCKER-USER && export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I DOCKER-USER 1 -s $ip -j DROP; done; && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
 
 ```
 - Confirm the rules are added properly in the `DOCKER-USER` chain, also do the test by running the above  `ping-test.sh` script from inside 
