@@ -93,5 +93,6 @@ sudo iptables -L  DOCKER-USER -n  -v
 
 - Use the host system's `cron` service to start the Docker container at the specified time (it is crucial to ensure that the system clock has synchronised with NTP, and that it is in the UTC timezone):
 ```
+# Corresponds to 09:00 on 15th August 2024 
 0 9 15 8 4 docker start autonity_container
 ```
