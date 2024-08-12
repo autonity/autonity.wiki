@@ -31,9 +31,9 @@ IP_LIST=(
 for IP in "${IP_LIST[@]}"; do
     echo "Pinging IP: $IP"
     if ping -c 4 "$IP" &> /dev/null; then
-        echo "Success: $IP is reachable."
+        echo "Please check your firewall rules: $IP is still reachable."
     else
-        echo "Failure: $IP is not reachable."
+        echo "Firewall rules are added: $IP is not reachable."
     fi
     echo
 done
