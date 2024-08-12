@@ -7,7 +7,7 @@ export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" 
 # To confirm that IP tables are updated correctly, run below
 sudo iptables -L INPUT -n  -v 
 ```
-- Add firewall by using below commands to block incoming traffic from the validators not responded to comms.
+- Add firewall by using below commands to block outgoing traffic to the validators not responded to comms.
 ```
 # This command adds a firewall rule to block the outgoing traffic to the IPs in the list and save it
 export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I OUTPUT 1 -s $ip -j DROP; done && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
