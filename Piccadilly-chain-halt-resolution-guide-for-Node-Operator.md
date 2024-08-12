@@ -38,6 +38,43 @@ for IP in "${IP_LIST[@]}"; do
     echo
 done
 ```
+- Define a [Systemd Timer Unit](https://manpages.ubuntu.com/manpages/focal/en/man5/systemd.timer.5.html) to start the service at a fixed point in the future (Note: time given as an example, exact time to be defined):
+
+For an existing Systemd service (`/etc/systemd/system/autonity.service`) :
+```
+[Unit]
+Description=Autonity (Piccadilly)
+After=network.target
+Wants=network.target
+
+[Service]
+Restart=always
+ExecStart=autonity --piccadilly # Include all additional flags specific for your setup
+
+[Install]
+WantedBy=default.target
+```
+
+Define a timer unit to start at a future point (`/etc/systemd/system/autonity.timer`):
+```
+[Unit]
+Description=Run Autonity (Piccadilly) at 09:00 UTC on Thursday, 15 August 2024
+
+[Timer]
+OnCalendar=2024-08-12 15:30:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+After creating the service and timer files, reload systemd and start the timer:
+```
+sudo systemctl daemon-reload
+sudo systemctl enable autonity.timer
+sudo systemctl start autonity.timer
+```
+
 # Steps for Autonity client running using docker
 
 - Add firewall in DOCKER-USER chain to block incoming/outgoing traffic from/to the list of IPs and savieEnsure that `DOCKER-USER` chain exists, and run below command to create it. 
