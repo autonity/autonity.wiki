@@ -60,6 +60,19 @@ ExecStart=/absolute/path/to/autonity --piccadilly
 WantedBy=default.target
 ```
 
+Perform a quick test on the systemd `autonity.service`:
+```
+sudo systemctl enable autonity.service
+sudo systemctl start autonity.service
+sudo systemctl status autonity.service
+```
+
+Autonity should start successfully, if it does not, investigate the errors. If logs look healthy, then disable the service:
+```
+sudo systemctl stop autonity.service
+sudo systemctl disable autonity.service
+```
+
 Define a Systemd Timer Unit, to start at a future point (`/etc/systemd/system/autonity.timer`):
 ```
 [Unit]
@@ -80,6 +93,22 @@ After creating the service and timer files, reload systemd and start the timer:
 sudo systemctl daemon-reload
 sudo systemctl enable autonity.timer
 sudo systemctl start autonity.timer
+```
+
+Check that the `autonity.timer` is connected to the `autonity.service` and set to start:
+```
+sudo systemctl status autonity.timer
+```
+
+The systemd status, should return something similar to:
+```
+● autonity.timer - Run Autonity (Piccadilly) at 12:30 UTC on Wednesday, 14 August 2024
+     Loaded: loaded (/etc/systemd/system/autonity.timer; enabled; vendor preset: enabled)
+     Active: active (waiting) since Tue 2024-08-13 14:48:20 UTC; 50min ago
+    Trigger: Wed 2024-08-14 12:30:00 UTC; 20h left
+   Triggers: ● autonity.service
+
+Aug 13 14:48:20 ubuntu-16gb-hel1-1 systemd[1]: Started Run Autonity (Piccadilly) at 12:30 UTC on Wednesday, 14 August 2024.
 ```
 
 # Steps for Autonity client running using docker
