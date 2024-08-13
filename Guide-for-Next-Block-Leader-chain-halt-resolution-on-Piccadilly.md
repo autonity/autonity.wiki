@@ -77,7 +77,7 @@ for IP in "${IP_LIST[@]}"; do
 done
 ```
 
-### Step 9: Define a [Systemd Timer Unit](https://man7.org/linux/man-pages/man5/systemd.timer.5.html) (`systemd` equivalent of `cron` jobs), to start the Autonity service, at a fixed (`UTC`) point in the future, and ensuring NTP has synchronised with [time-sync.target](https://man7.org/linux/man-pages/man8/systemd-time-wait-sync.service.8.html),  (Note: time given as an example, exact time to be defined):
+### Step 9: - Define a [Systemd Timer Unit](https://man7.org/linux/man-pages/man5/systemd.timer.5.html) (`systemd` equivalent of `cron` jobs), to start the Autonity service, at a fixed (`UTC`) point in the future, and ensuring NTP has synchronised with [time-sync.target](https://man7.org/linux/man-pages/man8/systemd-time-wait-sync.service.8.html),  (Note: time given as an example, exact time to be defined):
 
 For an existing Systemd service (`/etc/systemd/system/autonity.service`):
 ```
@@ -97,12 +97,12 @@ WantedBy=default.target
 Define a Systemd Timer Unit, to start at a future point (`/etc/systemd/system/autonity.timer`):
 ```
 [Unit]
-Description=Run Autonity (Piccadilly) at 09:00 UTC on Thursday, 15 August 2024
+Description=Run Autonity (Piccadilly) at 12:30 UTC on Wednesday, 14 August 2024
 Requires=time-sync.target
 After=time-sync.target
 
 [Timer]
-OnCalendar=2024-08-15 09:00:00 UTC
+OnCalendar=2024-08-14 12:30:00 UTC
 Persistent=true
 
 [Install]
