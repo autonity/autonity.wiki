@@ -95,7 +95,7 @@ sudo systemctl enable autonity.timer
 sudo systemctl start autonity.timer
 ```
 
-Check that the `autonity.timer` is connected to the `autonity.service` and set to start:
+Check that the `autonity.timer` is connected to the `autonity.service` and it is set to start at the predefined time:
 ```
 sudo systemctl status autonity.timer
 ```
