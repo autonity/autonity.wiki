@@ -88,7 +88,8 @@ After=time-sync.target
 
 [Service]
 Restart=always
-ExecStart=/absolute/path/to/autonity --piccadilly # Include all additional flags specific for your setup
+# Include all additional flags specific for your setup
+ExecStart=/absolute/path/to/autonity --piccadilly
 
 [Install]
 WantedBy=default.target
