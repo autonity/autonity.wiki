@@ -15,7 +15,7 @@ sudo iptables -I OUTPUT 4 -p tcp --dport 12303 -j DROP && sudo iptables -I OUTPU
 # Save the firewall rules
 sudo netfilter-persistent save
 ```
-### Step 2: Clear txpool and provide a RPC connection with `eth,txpool,web3` api enabled.
+### Step 2: Clear txpool and start the Autonity client and provide a RPC connection with `eth,txpool,web3` api enabled.
 ```
 Node89 RPC endpoint: http://37.27.36.131:8545
 ```
