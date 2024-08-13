@@ -123,9 +123,25 @@ Persistent=true
 WantedBy=timers.target
 ```
 
-After creating the service and timer files, reload systemd and start the timer:
+After creating the `autonity.service` and `autonity.timer` files, reload systemd and start the timer:
 ```
 sudo systemctl daemon-reload
 sudo systemctl enable autonity.timer
 sudo systemctl start autonity.timer
+```
+
+Check that the `autonity.timer` is connected to the `autonity.service` and it is set to start at the predefined time:
+```
+sudo systemctl status autonity.timer
+```
+
+The systemd status, should return something similar to:
+```
+● autonity.timer - Run Autonity (Piccadilly) at 12:30 UTC on Wednesday, 14 August 2024
+     Loaded: loaded (/etc/systemd/system/autonity.timer; enabled; vendor preset: enabled)
+     Active: active (waiting) since Tue 2024-08-13 14:48:20 UTC; 50min ago
+    Trigger: Wed 2024-08-14 12:30:00 UTC; 20h left
+   Triggers: ● autonity.service
+
+Aug 13 14:48:20 ubuntu-16gb-hel1-1 systemd[1]: Started Run Autonity (Piccadilly) at 12:30 UTC on Wednesday, 14 August 2024.
 ```
