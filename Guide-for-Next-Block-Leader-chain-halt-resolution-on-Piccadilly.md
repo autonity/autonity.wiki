@@ -102,7 +102,7 @@ sudo systemctl start autonity.service
 sudo systemctl status autonity.service
 ```
 
-Autonity should start successfully, if not, investigate the errors. If logs look healthy, disable the service:
+Autonity should start successfully, if it does not, investigate the errors. If logs look healthy, then disable the service:
 ```
 sudo systemctl stop autonity.service
 sudo systemctl disable autonity.service
