@@ -103,8 +103,9 @@ sudo systemctl status autonity.service
 ```
 
 Autonity should start successfully, if not, investigate the errors. If logs look healthy, disable the service:
-- sudo systemctl stop autonity.service
-- sudo systemctl disable autonity.service
+```
+sudo systemctl stop autonity.service
+sudo systemctl disable autonity.service
 ```
 
 Define a Systemd Timer Unit, to start at a future point (`/etc/systemd/system/autonity.timer`):
