@@ -3,14 +3,14 @@
 - Block all outgoing traffic on consensus(20203) and execution channels(30303)
 ```
 # Block all outgoing traffic on port 20203, 30303
-sudo iptables -I OUTPUT 1 -p tcp --dport 20203 -j DROP && sudo iptables -I OUTPUT 1 -p udp --dport 20203 -j DROP && sudo iptables -I OUTPUT 1 -p tcp --dport 30303 -j DROP && sudo iptables -I OUTPUT 1 -p udp --dport 30303 -j DROP
+sudo iptables -I ufw-user-output 1 -p tcp --dport 20203 -j DROP && sudo iptables -I ufw-user-output 1 -p udp --dport 20203 -j DROP && sudo iptables -I ufw-user-output 1 -p tcp --dport 30303 -j DROP && sudo iptables -I ufw-user-output 1 -p udp --dport 30303 -j DROP
 
 # Block all incoming traffic for TCP and UDP protocol on port 20203,30303
-sudo iptables -I INPUT 1 -p tcp --dport 20203 -j DROP && sudo iptables -I INPUT 1 -p udp --dport 20203 -j DROP && sudo iptables -I INPUT 1 -p tcp --dport 30303 -j DROP && sudo iptables -I INPUT 1 -p udp --dport 30303 -j DROP
+sudo iptables -I ufw-user-input 1 -p tcp --dport 20203 -j DROP && sudo iptables -I ufw-user-input 1 -p udp --dport 20203 -j DROP && sudo iptables -I ufw-user-input 1 -p tcp --dport 30303 -j DROP && sudo iptables -I ufw-user-input 1 -p udp --dport 30303 -j DROP
 
 # Block the traffic from one p2p client also, currently online and using other than default port for execution channel
-sudo iptables -I INPUT 4 -p tcp --dport 12303 -j DROP && sudo iptables -I INPUT 5 -p udp --dport 12303 -j DROP
-sudo iptables -I OUTPUT 4 -p tcp --dport 12303 -j DROP && sudo iptables -I OUTPUT 5 -p udp --dport 12303 -j DROP
+sudo iptables -I ufw-user-input 4 -p tcp --dport 12303 -j DROP && sudo iptables -I ufw-user-input 5 -p udp --dport 12303 -j DROP
+sudo iptables -I ufw-user-output 4 -p tcp --dport 12303 -j DROP && sudo iptables -I ufw-user-output 5 -p udp --dport 12303 -j DROP
 
 # Save the firewall rules
 sudo netfilter-persistent save
@@ -28,8 +28,8 @@ Node89 RPC endpoint: http://37.27.36.131:8545
 
 ### Step 6: Remove the firewall rules blocking traffic on consensus and execution channels
 ```
-sudo iptables -D INPUT 4 && sudo iptables -D INPUT 3 && sudo iptables -D INPUT 2 && sudo iptables -D INPUT 1
-sudo iptables -D OUTPUT 4 && sudo iptables -D OUTPUT 3 && sudo iptables -D OUTPUT 2 && sudo iptables -D OUTPUT 1
+sudo iptables -D ufw-user-input 4 && sudo iptables -D ufw-user-input 3 && sudo iptables -D ufw-user-input 2 && sudo iptables -D ufw-user-input 1
+sudo iptables -D ufw-user-output 4 && sudo iptables -D ufw-user-output 3 && sudo iptables -D ufw-user-output 2 && sudo iptables -D ufw-user-output 1
 
 # Confirm that all above rules are deleted successfully
 sudo iptables -L -n
@@ -38,18 +38,18 @@ sudo iptables -L -n
 ### Step 7: Add firewall by using below commands to block incoming traffic from the validators not responded to comms.
 ```
 # This command adds a firewall rule to block the incoming traffic from the IPs in the list.
-export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I INPUT 3 -s $ip -j DROP; done && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
+export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I ufw-user-input 3 -s $ip -j DROP; done && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
 
 # To confirm that IP tables are updated correctly, run below
-sudo iptables -L INPUT -n  -v 
+sudo iptables -L ufw-user-input -n  -v 
 ```
 - Add firewall by using below commands to block incoming traffic from the validators not responded to comms.
 ```
 # This command adds a firewall rule to block the outgoing traffic to the IPs in the list and saves the rules
-export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I OUTPUT 3 -s $ip -j DROP; done && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
+export IPs="51.79.77.103,109.123.248.143,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -I ufw-user-output 3 -s $ip -j DROP; done && sudo apt-get install -y netfilter-persistent && sudo netfilter-persistent save
 
 # To confirm that IP tables are updated correctly, run below
-sudo iptables -L OUTPUT -n  -v 
+sudo iptables -L ufw-user-output -n  -v 
 ```
 ### Step 8: Run the below `ping-test.sh` script to test incoming rules are correctly applied, it should return `not reachable` for all the IPs if the iptable rules are correctly applied
 ```
