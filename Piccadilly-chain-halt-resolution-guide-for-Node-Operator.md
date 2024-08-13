@@ -58,12 +58,12 @@ WantedBy=default.target
 Define a Systemd Timer Unit, to start at a future point (`/etc/systemd/system/autonity.timer`):
 ```
 [Unit]
-Description=Run Autonity (Piccadilly) at 09:00 UTC on Thursday, 15 August 2024
+Description=Run Autonity (Piccadilly) at 12:30 UTC on Wednesday, 14 August 2024
 Requires=time-sync.target
 After=time-sync.target
 
 [Timer]
-OnCalendar=2024-08-15 09:00:00 UTC
+OnCalendar=2024-08-14 12:30:00 UTC
 Persistent=true
 
 [Install]
@@ -94,5 +94,5 @@ sudo iptables -L  DOCKER-USER -n  -v
 - Use the host system's `cron` service to start the Docker container at the specified time (it is crucial to ensure that the system clock has synchronised with NTP, and that it is in the UTC timezone):
 ```
 # Corresponds to 09:00 on 15th August 2024 
-0 9 15 8 4 docker start autonity_container
+30 12 14 8 3 docker start autonity_container
 ```
