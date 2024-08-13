@@ -8,7 +8,7 @@ sudo iptables -I OUTPUT 1 -p tcp --dport 20203 -j DROP && sudo iptables -I OUTPU
 # Block all incoming traffic for TCP and UDP protocol on port 20203,30303
 sudo iptables -I INPUT 1 -p tcp --dport 20203 -j DROP && sudo iptables -I INPUT 1 -p udp --dport 20203 -j DROP && sudo iptables -I INPUT 1 -p tcp --dport 30303 -j DROP && sudo iptables -I INPUT 1 -p udp --dport 30303 -j DROP
 
-# Block the traffic from p2p client also, it using different port: 
+# Block the traffic from one p2p client also, currently online and using other than default port for execution channel
 sudo iptables -I INPUT 4 -p tcp --dport 12303 -j DROP && sudo iptables -I INPUT 5 -p udp --dport 12303 -j DROP
 sudo iptables -I OUTPUT 4 -p tcp --dport 12303 -j DROP && sudo iptables -I OUTPUT 5 -p udp --dport 12303 -j DROP
 
