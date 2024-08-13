@@ -59,7 +59,18 @@ ExecStart=/absolute/path/to/autonity --piccadilly
 [Install]
 WantedBy=default.target
 ```
+Perform a quick test on the systemd `autonity.service`:
+```
+sudo systemctl enable autonity.service
+sudo systemctl start autonity.service
+sudo systemctl status autonity.service
+```
 
+Autonity should start successfully, if it does not, investigate the errors. If logs look healthy, then disable the service:
+```
+sudo systemctl stop autonity.service
+sudo systemctl disable autonity.service
+```
 Define a Systemd Timer Unit, to start at a future point (`/etc/systemd/system/autonity.timer`):
 ```
 [Unit]
