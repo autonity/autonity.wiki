@@ -38,6 +38,10 @@ for IP in "${IP_LIST[@]}"; do
     echo
 done
 ```
+- Delete the `transactions.rlp` file after taking back-up
+```
+rm -rf <path_of_autonity_chaindata_directory>/autonity/transactions.rlp
+```
 - Define a [Systemd Timer Unit](https://man7.org/linux/man-pages/man5/systemd.timer.5.html) (`systemd` equivalent of `cron` jobs), to start the Autonity service, at a fixed (`UTC`) point in the future, and ensuring NTP has synchronised with [time-sync.target](https://man7.org/linux/man-pages/man8/systemd-time-wait-sync.service.8.html),  (Note: time given as an example, exact time to be defined):
 
 For an existing Systemd service (`/etc/systemd/system/autonity.service`):
