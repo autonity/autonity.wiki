@@ -61,6 +61,7 @@ WantedBy=default.target
 ```
 Perform a quick test on the systemd `autonity.service`:
 ```
+sudo systemctl daemon-reload
 sudo systemctl enable autonity.service
 sudo systemctl start autonity.service
 sudo systemctl status autonity.service
