@@ -130,7 +130,7 @@ sudo iptables -L  DOCKER-USER -n  -v
 30 12 14 8 3 docker start autonity_container
 ```
 # To remove the firewall rules post resolution of chain halt 
-- Please run below commands to remove  to remove the firewall rules from OUTPUT and INPUT chains (update the chain names as per your local iptables). 
+- Please run below commands to remove the firewall rules from OUTPUT and INPUT chains (update the chain names as per your local iptables). 
 ```
 # Sample rule list to remove from the iptables, this might differ as per your local set-up please look for the below mentioned IPs
 DROP       all  --  34.89.21.71          0.0.0.0/0           
