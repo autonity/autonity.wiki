@@ -144,6 +144,8 @@ sudo iptables -D INPUT -s 34.89.21.71 -j DROP && sudo iptables -D INPUT -s 88.99
 # To remove the outgoing firewall rules run below, if you using custom chains then please update the command accordingly
 sudo iptables -D OUTPUT -s 34.89.21.71 -j DROP && sudo iptables -D OUTPUT -s 88.99.94.149 -j DROP && sudo iptables -D OUTPUT -s 213.199.58.9  -j DROP && sudo iptables -D OUTPUT -s 51.79.77.103 -j DROP 
 
+# Save the iptables
+sudo netfilter-persistent save
 # command to check the firewall rules list
 sudo iptables -L -n 
 
