@@ -151,3 +151,9 @@ sudo netfilter-persistent save
 sudo iptables -L -n 
 
 ```
+# To remove the firewall rules post resolution of chain halt (for docker users)
+```
+# Run below command 
+sudo iptables -D INPUT -j DOCKER-USER && sudo iptables -D OUTPUT -j DOCKER-USER && export IPs="51.79.77.103,213.199.58.9,88.99.94.149,34.89.21.71" && for ip in ${IPs//,/ }; do sudo iptables -D DOCKER-USER -s $ip -j DROP; done; sudo iptables -F DOCKER-USER && sudo iptables -X DOCKER-USER && sudo netfilter-persistent save
+
+```
