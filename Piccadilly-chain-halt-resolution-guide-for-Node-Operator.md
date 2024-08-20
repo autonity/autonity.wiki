@@ -129,17 +129,20 @@ sudo iptables -L  DOCKER-USER -n  -v
 # Corresponds to 12:30 UTC on Wednesday, 14 August
 30 12 14 8 3 docker start autonity_container
 ```
-# To remove the firewall rules post resolution of chain halt 
+# To remove the firewall rules post resolution of chain halt for systemd users
 - Please run below commands to remove the firewall rules from OUTPUT and INPUT chains (update the chain names as per your local iptables). 
 ```
-# Sample rule list to remove from the iptables, this might differ as per your local set-up please look for the below mentioned IPs
+# Sample rule list to remove from the INPUT and OUTPUT chains of iptables
 DROP       all  --  34.89.21.71          0.0.0.0/0           
 DROP       all  --  88.99.94.149         0.0.0.0/0           
 DROP       all  --  213.199.58.9         0.0.0.0/0           
 DROP       all  --  51.79.77.103         0.0.0.0/0
 
-# The below command removes the firewall rule from the line 1 from both INPUT and OUTPUT chains, you have to run it again based on the list of the firewall rules you have added
-sudo iptables -D INPUT 1 && sudo iptables -D OUTPUT 1
+# To remove the incoming firewall rules run below, if using custom chains then please update the command accordingly
+sudo iptables -D INPUT -s 34.89.21.71 -j DROP && sudo iptables -D INPUT -s 88.99.94.149 -j DROP && sudo iptables -D INPUT -s 213.199.58.9  -j DROP && sudo iptables -D INPUT -s 51.79.77.103 -j DROP 
+
+# To remove the outgoing firewall rules run below, if you using custom chains then please update the command accordingly
+sudo iptables -D OUTPUT -s 34.89.21.71 -j DROP && sudo iptables -D OUTPUT -s 88.99.94.149 -j DROP && sudo iptables -D OUTPUT -s 213.199.58.9  -j DROP && sudo iptables -D OUTPUT -s 51.79.77.103 -j DROP 
 
 # command to check the firewall rules list
 sudo iptables -L -n 
