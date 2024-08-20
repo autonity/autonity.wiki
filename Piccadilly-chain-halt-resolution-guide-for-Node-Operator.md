@@ -146,6 +146,7 @@ sudo iptables -D OUTPUT -s 34.89.21.71 -j DROP && sudo iptables -D OUTPUT -s 88.
 
 # Save the iptables
 sudo netfilter-persistent save
+
 # command to check the firewall rules list
 sudo iptables -L -n 
 
