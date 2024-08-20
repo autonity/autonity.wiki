@@ -129,7 +129,7 @@ sudo iptables -L  DOCKER-USER -n  -v
 # Corresponds to 12:30 UTC on Wednesday, 14 August
 30 12 14 8 3 docker start autonity_container
 ```
-# To remove the firewall rules post resolution of chain halt for systemd users
+# To remove the firewall rules post resolution of chain halt (for systemd users)
 - Please run below commands to remove the firewall rules from OUTPUT and INPUT chains (update the chain names as per your local iptables). 
 ```
 # Sample rule list to remove from the INPUT and OUTPUT chains of iptables
