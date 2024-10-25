@@ -2,10 +2,11 @@
 
 ### Step 1: Pause the Validator
 
-Temporarily pause the validator by running below command, refer [docs](https://docs.autonity.org/reference/api/aut/#pausevalidator) for details.
-```
-aut validator pause --validator 0x49454f01a8F1Fbab21785a57114Ed955212006be | aut tx sign - | aut tx send -
-```
+    Temporarily pause the validator by running below command, refer [docs](https://docs.autonity.org/reference/api/aut/#pausevalidator) for 
+    details.
+    ```
+    aut validator pause --validator 0x49454f01a8F1Fbab21785a57114Ed955212006be | aut tx sign - | aut tx send -
+    ```
 ### Step 2: Wait for the Current Epoch to End
 This is a critical step, make sure the current epoch is completed before proceeding further. This ensures that pausing doesn’t disrupt the network liveness.
 
