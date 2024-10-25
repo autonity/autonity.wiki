@@ -2,7 +2,7 @@
 
 ### Step 1: Pause the Validator
 
-Temporarily pause the validator by running below command, refer [docs](https://docs.autonity.org/reference/api/aut/#pausevalidator) for details.
+Temporarily pause the validator by running below command. Refer to the  [documentation](https://docs.autonity.org/reference/api/aut/#pausevalidator) for more details.
 
 ```bash
     aut validator pause --validator 0x49454f01a8F1Fbab21785a57114Ed955212006be | aut tx sign - | aut tx send -
@@ -22,7 +22,7 @@ Shut down the Validator node to allow safe configuration changes and add followi
 Replace `host_name` with your telegram_user_name, and insert the correct token for authentication (shared separately).
 
 ### Step 4: Start and Activate the Validator node
-Restart the Validator node. Then `activate` it by using following command. Refer to the [documentation](https://docs.autonity.org/reference/api/aut/#activatevalidator) for details
+Restart the Validator node. Then `activate` it by using following command. Refer to the [documentation](https://docs.autonity.org/reference/api/aut/#activatevalidator) for further details
 ```
 aut validator activate --validator <VALIDATOR_IDENTIFIER_ADDRESS> | aut tx sign - | aut tx send -
 ```
