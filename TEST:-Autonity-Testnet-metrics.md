@@ -4,14 +4,14 @@
 
 Temporarily pause the validator by running below command, refer [docs](https://docs.autonity.org/reference/api/aut/#pausevalidator) for details.
 
-```
+```bash
     aut validator pause --validator 0x49454f01a8F1Fbab21785a57114Ed955212006be | aut tx sign - | aut tx send -
 ```
-### Step 2: Wait for the current Epoch to end
-This is a CRITICAL step, please make sure the current epoch is completed before proceeding further. This ensures that pausing doesn’t disrupt the consensus protocol.
+### Step 2: Wait for the Current Epoch to End
+This is a CRITICAL step. Ensure the current epoch is completed before proceeding. This avoids any disruptionto to the consensus protocol.
 
-### Step 3: Add the metrics details in the Validator Configuration
-Shut down the Validator node to allow safe configuration changes and and below in Validator’s configuration file-
+### Step 3: Update the Validator Configuration with Metrics Details
+Shut down the Validator node to allow safe configuration changes and add following in Validator’s configuration file-
 ```
    --metrics.influxdb.endpoint https://telemetry.bakerloo.autonity.org  \
    --metrics.influxdb.tags "host=host_name" \
@@ -21,7 +21,8 @@ Shut down the Validator node to allow safe configuration changes and and below i
 ```
 Replace `host_name` with your telegram_user_name, and insert the correct token for authentication (shared separately).
 
-### Step 4: Start the Validator node and then `activate` it as below, refer [docs](https://docs.autonity.org/reference/api/aut/#activatevalidator) for details
+### Step 4: Start and Activate the Validator node
+Restart the Validator node. Then `activate` it by using following command. Refer to the [documentation](https://docs.autonity.org/reference/api/aut/#activatevalidator) for details
 ```
 aut validator activate --validator <VALIDATOR_IDENTIFIER_ADDRESS> | aut tx sign - | aut tx send -
 ```
