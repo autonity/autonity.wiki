@@ -14,6 +14,7 @@ This is a CRITICAL step. Ensure the current epoch is completed before proceeding
 Shut down the Validator node to allow safe configuration changes and add following in Validator’s configuration file-
 
 ```bash
+   --metrics \
    --metrics.influxdb.endpoint https://telemetry.bakerloo.autonity.org  \
    --metrics.influxdb.tags "host=host_name" \
    --metrics.influxdbv2 \
