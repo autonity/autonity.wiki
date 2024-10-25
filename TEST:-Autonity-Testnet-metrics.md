@@ -8,7 +8,7 @@ Temporarily pause the validator by running below command. Refer to the  [documen
     aut validator pause --validator 0x49454f01a8F1Fbab21785a57114Ed955212006be | aut tx sign - | aut tx send -
 ```
 ### Step 2: Wait for the Current Epoch to End
-This is a CRITICAL step. Ensure the current epoch is completed before proceeding. This avoids any disruption to to the consensus protocol.
+This is a CRITICAL step. Ensure the current epoch is completed before proceeding. This avoids any disruption to the consensus protocol.
 
 ### Step 3: Update the Validator Configuration with Metrics Details
 Shut down the Validator node to allow safe configuration changes and add following in Validator’s configuration file-
