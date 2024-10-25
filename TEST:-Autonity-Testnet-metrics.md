@@ -12,7 +12,8 @@ This is a CRITICAL step. Ensure the current epoch is completed before proceeding
 
 ### Step 3: Update the Validator Configuration with Metrics Details
 Shut down the Validator node to allow safe configuration changes and add following in Validator’s configuration file-
-```
+
+```bash
    --metrics.influxdb.endpoint https://telemetry.bakerloo.autonity.org  \
    --metrics.influxdb.tags "host=host_name" \
    --metrics.influxdbv2 \
@@ -23,6 +24,6 @@ Replace `host_name` with your telegram_user_name, and insert the correct token f
 
 ### Step 4: Start and Activate the Validator node
 Restart the Validator node. Then `activate` it by using following command. Refer to the [documentation](https://docs.autonity.org/reference/api/aut/#activatevalidator) for further details
-```
+```bash
 aut validator activate --validator <VALIDATOR_IDENTIFIER_ADDRESS> | aut tx sign - | aut tx send -
 ```
