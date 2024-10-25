@@ -21,7 +21,7 @@ Shut down the Validator node to allow safe configuration changes and and below i
 ```
 Replace `host_name` with your telegram_user_name, and insert the correct token for authentication (shared separately).
 
-### Step 4: Start the Validator node and then `activate` it as below, refer [docs](https://docs.autonity.org/reference/api/aut/#activatevalidator)
+### Step 4: Start the Validator node and then `activate` it as below, refer [docs](https://docs.autonity.org/reference/api/aut/#activatevalidator) for details
 ```
 aut validator activate --validator <VALIDATOR_IDENTIFIER_ADDRESS> | aut tx sign - | aut tx send -
 ```
