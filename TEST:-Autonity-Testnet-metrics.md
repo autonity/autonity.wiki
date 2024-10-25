@@ -20,7 +20,7 @@ Shut down the Validator node to allow safe configuration changes and add followi
    --metrics.influxdb.token "token" \
    --metrics.influxdb.bucket "test_bucket" \
 ```
-Replace `host_name` with your telegram_user_name, and insert the correct token for authentication (shared separately).
+Replace `host_name` with your `telegram_user_name`, and insert the correct token for authentication (shared separately).
 
 ### Step 4: Start and Activate the Validator node
 Restart the Validator node. Then `activate` it by using following command. Refer to the [documentation](https://docs.autonity.org/reference/api/aut/#activatevalidator) for further details
