@@ -11,7 +11,7 @@ Temporarily pause the validator by running below command, refer [docs](https://d
 This is a CRITICAL step, please make sure the current epoch is completed before proceeding further. This ensures that pausing doesn’t disrupt the consensus protocol.
 
 ### Step 3: Add the metrics details in the Validator Configuration
-Shut down the Validator node to allow safe configuration changes, and below in Validator’s configuration file-
+Shut down the Validator node to allow safe configuration changes and and below in Validator’s configuration file-
 ```
    --metrics.influxdb.endpoint https://telemetry.bakerloo.autonity.org  \
    --metrics.influxdb.tags "host=host_name" \
