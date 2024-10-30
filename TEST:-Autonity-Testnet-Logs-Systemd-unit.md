@@ -1,4 +1,4 @@
-### Steps to test Validator logs push to the centralised Logging Infrastructure.
+### Steps to test Validator logs upload to the centralised Logging Infrastructure.
 
 This guide covers two deployment environments, Systemd and Docker
 
