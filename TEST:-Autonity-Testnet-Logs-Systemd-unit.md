@@ -25,7 +25,7 @@ mkdir upload_logs
 cd upload_logs && vim scripts.sh
 ```
 - Update the `BUCKET_NAME` and `SERVICE_ACCOUNT_JSON` accordingly in the below script
-```
+```bash
 #!/bin/bash
 # This script install gcloud and uploads the compressed log file of previous day to the cloud storage
 
@@ -92,7 +92,7 @@ Step 4: Configure `logrotate` for Autonity Logs
 sudo vim /etc/logrotate.d/autonity
 ```
 - Add below logrotate config, update the script path accordingly in postrotate section
-```
+```bash
 /var/log/autonity/autonity.log
 {
         su root syslog
