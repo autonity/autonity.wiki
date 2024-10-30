@@ -83,10 +83,10 @@ else
     echo "Log file $log_file not found. No file to upload for YESTERDAY."
 fi
 ```
-step 3: Save the Cloud storage service account key
+### Step 3: Save the Cloud storage service account key
 - The GCP cloud storage service account key is shared separately, copy it as `upload_logs/key/service-account-key.json` folder
 
-Step 4: Configure `logrotate` for Autonity Logs
+### Step 4: Configure `logrotate` for Autonity Logs
 - Add logrotate config file for Autonity
 ```
 sudo vim /etc/logrotate.d/autonity
