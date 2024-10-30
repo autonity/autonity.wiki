@@ -1,6 +1,4 @@
-### Steps to test Validator logs upload to the Centralised Logging Infrastructure.
-
-This guide covers steps to upload logs for the Autonity validator nodes running as Systemd unit service
+This guide covers steps to upload logs of the Autonity validator nodes running as Systemd unit service to the Centralised Logging Infrastructure
 
 ### Step 1: Confirm that `--debug` level logs are enabled and add log-file path
 - Make sure that logging verbosity is set to 4 (=debug), do not forget to pause the Validator node before doing any such configuration changes that requires node restart.
