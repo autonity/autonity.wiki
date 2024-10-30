@@ -1,12 +1,21 @@
-### Steps to test Validator logs upload to the centralised Logging Infrastructure.
+### Steps to test Validator logs upload to the Centralised Logging Infrastructure.
 
-This guide covers two deployment environments, Systemd and Docker
+This guide covers steps to upload logs for the Autonity validator nodes running as Systemd unit service
 
-### Step 1: Confirm that `--debug` level logs are enabled
-Make sure that logging verbosity is set to 4 (=debug), do not forget to pause the Validator node before doing any such configuration changes that requires node restart.
+### Step 1: Confirm that `--debug` level logs are enabled and add log-file path
+- Make sure that logging verbosity is set to 4 (=debug), do not forget to pause the Validator node before doing any such configuration changes that requires node restart.
 
 ```
   --verbosity 4                  # Logging verbosity: 0=silent, 1=error, 2=warn, 3=info, 4=debug
+```
+- Add log-file in the systemd unit file as below 
+```
+------
+StandardOutput=append:/var/log/autonity/autonity.log
+StandardError=append:/var/log/autonity/autonity.log
+
+[Install]
+------
 ```
 
 ### Step 2: Copy helper script to upload logs
@@ -15,7 +24,7 @@ Make sure that logging verbosity is set to 4 (=debug), do not forget to pause th
 mkdir upload_logs
 cd upload_logs && vim scripts.sh
 ```
-scripts.sh
+- Update the `BUCKET_NAME` and `SERVICE_ACCOUNT_JSON` accordingly in the below script
 ```bash
 #!/bin/bash
 
