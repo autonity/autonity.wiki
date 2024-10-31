@@ -55,7 +55,7 @@ else
     echo "Google Cloud SDK is already installed."
 fi
 
-BUCKET_NAME="autnonity-bakerloo-ctl-logs-test"  # Cloud storage bucket
+BUCKET_NAME="<BUCKET_NAME>"  # Cloud storage bucket
 LOG_PATH="/var/log/autonity/"  # Directory containing log files
 LOG_PREFIX="autonity.log"  # Prefix of the log file
 # Path to your service account key
