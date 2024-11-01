@@ -74,7 +74,6 @@ FULL_CONTAINER_ID=$(docker inspect --format '{{.Id}}' "$CONTAINER_ID" | cut -d'/
 echo "FULL_CONTAINER_ID: $FULL_CONTAINER_ID"
 
 LOG_FILE="${LOG_PATH}${FULL_CONTAINER_ID}/${FULL_CONTAINER_ID}-json.log-${YESTERDAY}.gz"
-#LOG_FILE="/var/lib/docker/containers/${FULL_CONTAINER_ID}/${FULL_CONTAINER_ID}-json.log-${DATE_SUFFIX}.gz"
 
 # Check if the log file exists
 if [ ! -f "$LOG_FILE" ]; then
@@ -101,7 +100,7 @@ fi
 
 ```
 ### Step 3: Save the Cloud storage service account key
-- The GCP cloud storage service account key and bucket name is shared separately, copy it as `upload_logs/key/service-account-key.json` folder
+- The GCP cloud storage service account key and bucket name is shared separately, copy it as `upload_logs/key/service-account-key.json`
 
 ### Step 4: Configure `logrotate` for Autonity Logs
 - Add logrotate config file for Autonity
