@@ -49,7 +49,7 @@ else
 fi
 
 # Variables
-BUCKET_NAME="autnonity-bakerloo-ctl-logs-test"  # Replace with your GCP bucket name
+BUCKET_NAME="<BUCKET_NAME>"  # Replace with your GCP bucket name
 LOG_PATH="/var/lib/docker/containers/"  # Directory containing log files
 LOG_PREFIX="-json.log"  # Prefix of the log file
 YESTERDAY=$(date -d "yesterday" +"%Y%m%d")  # Date format as YYYYMMDD for yesterday's date
@@ -101,7 +101,7 @@ fi
 
 ```
 ### Step 3: Save the Cloud storage service account key
-- The GCP cloud storage service account key is shared separately, copy it as `upload_logs/key/service-account-key.json` folder
+- The GCP cloud storage service account key and bucket name is shared separately, copy it as `upload_logs/key/service-account-key.json` folder
 
 ### Step 4: Configure `logrotate` for Autonity Logs
 - Add logrotate config file for Autonity
@@ -128,6 +128,6 @@ sudo vim /etc/logrotate.d/autonity-docker
 ```
 - Run below command to test, it should create a file 
 ```
-sudo logrotate -vf /etc/logrotate.d/autonity
+ logrotate -vf /etc/logrotate.d/autonity
 ```
 
