@@ -126,7 +126,7 @@ sudo vim /etc/logrotate.d/autonity-docker
         endscript
 }
 ```
-- Run below command to test, it should create a file 
+- Run below command to test, it should create rotated log file in `/var/lib/docker/containers/${FULL_CONTAINER_ID}`
 ```
  logrotate -vf /etc/logrotate.d/autonity
 ```
