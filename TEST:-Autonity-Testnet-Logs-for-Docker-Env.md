@@ -1,7 +1,7 @@
 This guide covers steps to upload logs of the Autonity validator nodes running in Docker to the Centralised Logging Infrastructure
 
 ### Step 1: Confirm that `--debug` level logs are enabled and add log-file path
-- Make sure that logging verbosity is set to 4 (=debug), do not forget to pause the Validator node before doing any such configuration changes that requires node restart.
+- Make sure that logging verbosity is set to 4 (=debug), do not forget to [pause](https://docs.autonity.org/reference/api/aut/#pausevalidator) the Validator node before doing any such configuration changes that requires node restart.
 
 ```
   --verbosity 4                  # Logging verbosity: 0=silent, 1=error, 2=warn, 3=info, 4=debug
