@@ -121,7 +121,7 @@ sudo vim /etc/logrotate.d/autonity-docker
         sharedscripts
         copytruncate
         postrotate
-                <PATH>/upload-logs/scripts.sh
+                <PATH>/upload_logs/scripts.sh
         endscript
 }
 ```
