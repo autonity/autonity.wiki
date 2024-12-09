@@ -15,11 +15,11 @@ Shut down the Validator node to allow safe configuration changes and add followi
 
 ```bash
    --metrics \
-   --metrics.influxdb.endpoint https://telemetry.bakerloo.autonity.org  \
+   --metrics.influxdb.endpoint https://telemetry.piccadilly.autonity.org  \
    --metrics.influxdb.tags "host=host_name" \
    --metrics.influxdbv2 \
    --metrics.influxdb.token "token" \
-   --metrics.influxdb.bucket "test_bucket" \
+   --metrics.influxdb.bucket "piccadilly_tiber" \
 ```
 Replace `host_name` with your `telegram_user_name`, and insert the correct token for authentication (shared separately).
 
