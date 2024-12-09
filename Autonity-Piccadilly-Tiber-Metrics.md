@@ -1,6 +1,6 @@
 ## This guide contains steps to test validator metrics push to the centralised metrics infrastructure.
 
-### Step 1: Pause the Validator
+### Step 1: Pause the Validator if running
 
 Temporarily pause the validator by running below command. Refer to the  [documentation](https://docs.autonity.org/reference/api/aut/#pausevalidator) for more details.
 
