@@ -16,7 +16,7 @@ Shut down the Validator node to allow safe configuration changes and add followi
 ```bash
    --metrics \
    --metrics.influxdb.endpoint https://telemetry.piccadilly.autonity.org  \
-   --metrics.influxdb.tags "host=host_name" \
+   --metrics.influxdb.tags "host=<telegram_username>" \
    --metrics.influxdbv2 \
    --metrics.influxdb.token "token" \
    --metrics.influxdb.bucket "piccadilly_tiber" \
