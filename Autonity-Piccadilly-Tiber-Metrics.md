@@ -20,6 +20,7 @@ Shut down the Validator node to allow safe configuration changes and add followi
    --metrics.influxdbv2 \
    --metrics.influxdb.token "token" \
    --metrics.influxdb.bucket "piccadilly_tiber" \
+   --metrics.influxdb.organization "autonity" 
 ```
 Replace `host_name` with your `telegram_user_name`, and insert the correct token for authentication (shared separately).
 
