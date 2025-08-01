@@ -1,0 +1,46 @@
+## Bakerloo GV Launch Guide
+Hi all, the latest Autonity client [v1.1.1](https://github.com/autonity/autonity/releases/tag/v1.1.1) and Oracle Server [v0.2.4](https://github.com/autonity/autonity-oracle/releases/tag/v0.2.4) have now been released 🚀 These releases will be used for the genesis of Bakerloo (a separate Autonity Go Client release will be made for Mainnet, so please don't use this client release for your Mainnet setup!).
+
+Please follow the guide below to run your nodes and verify that everything works correctly. Please go through the steps at your earliest convenience before our scheduled call on **6th August, Wednesday**, starting at **12:45 UTC** (see file below for calendar invite), with genesis at 13:00 UTC.
+
+Everyone should come to the call with their nodes and Oracle servers already running, and seeing the logs as per Step 3. below - in which case the launch should go very smoothly as we will just have to wait for the genesis timestamp to pass. If you encounter any issues beforehand please don’t hesitate to reach out.
+
+Before going through the steps below, please see the **Important Notes** below.
+
+### ⚠️  Important Notes
+- Ensure you have your `TCP Port 20203` open to allow for consensus gossiping. See [here](https://docs.autonity.org/node-operators/install-aut/#network) for more details.
+- Ensure you include the `--syncmode full` flag when running the Autonity client as a Genesis Validator!
+- As this launch is for the genesis of Bakerloo please ensure you include the ` --bakerloo` flag.
+- A new [configurable parameter](https://github.com/autonity/autonity-oracle/blob/master/config/oracle_config.yml#L7-L10) has been implemented in the Oracle Server `voteBuffer` that prevents the Oracle Server from submitting new oracle values after it has been slashes. This will prevent rapid slashing of stake. By default it is set to 24 hours. 
+- If pausing your validator, you should stay online for at least 120 blocks (i.e. ~2 minutes) after the current epoch end. This is so your validator is able to respond to any [AFD](https://docs.autonity.org/concepts/afd/) [accusations](https://docs.autonity.org/concepts/afd/#accusations) against your validator for the latest epoch.
+- If building oracle server from source, ensure using `make autoracle-bakerloo` so that it is build correctly for Bakerloo network. 
+- As a principle, it is best practice to let the oracle server stay shutdown if it encounters a panic condition, and only restart it once the problem has properly been diagnosed - as opposed to enforcing an automatic restart policy. Shutdowns result in missed rewards, but restarts could result in slashing, as there is a penalty for submitting but not revealing oracle values.
+
+### Steps
+1. Ensure you are using the latest Autonity client release [v1.1.1](https://github.com/autonity/autonity/releases/tag/v1.1.1) and Oracle release [v0.2.4](https://github.com/autonity/autonity-oracle/releases/tag/v0.2.4). The Autonity Client docker image can be found [here](https://github.com/autonity/autonity/pkgs/container/autonity/476121691?tag=v1.1.1), and binary [here](https://github.com/autonity/autonity/releases/download/v1.1.1/autonity-linux-amd64-1.1.1.tar.gz). The Oracle Server docker image can be found [here](https://github.com/orgs/autonity/packages/container/autonity-oracle-bakerloo/476117392?tag=v0.2.4) (using `make autoracle-bakerloo` to build oracle server from source )
+
+2. Run the Autonity Client and Oracle Server as per your chosen setup, using the keys and information that you have previously supplied to the team [here](https://github.com/autonity/bakerloo-gv-data/blob/master/genesis-validator-data/combined.json). Please see the docs for a refresher if you are unsure, or reach out on Discord in the genesis-validators channel.
+    - If using docker, then update value of `pluginDir` as mentioned below in `oracle_config.yml` file. (Docs update soon)
+       ```
+        # FOR DOCKER USERS ONLY
+        #Set the directory of the data plugins.
+        pluginDir: "/autoracle/plugins"  # Directory for plugins
+       ```
+    - Please ensure you have carefully read through the "⚠️  **Important Notes**" section above as it contains crucial information on launching your validators!!
+
+3. If your node is successfully running you should see logs similar to the ones below. Specifically, please ensure you see:
+        - `Local node is detected GENESIS VALIDATOR` indicating your node is indeed a GV and you’re ready to launch the chain!
+        - The timestamp for genesis is set to `2025-08-05 13:00:00 +0000 UTC`.
+
+    If you do not see the above logs, please reach out before the scheduled call.
+
+    ```
+       Jun 05 13:51:56 autonity-devnet-node-1 autonity[2183]: INFO [06-05|13:51:56.594] Chain genesis time: 2024-12-11 13:00:00 +0000 UTC
+       Jun 05 13:51:56 autonity-devnet-node-1 autonity[2183]: WARN [06-05|13:51:56.595] **************************************************************
+       Jun 05 13:51:56 autonity-devnet-node-1 autonity[2183]: WARN [06-05|13:51:56.595] Local node is detected GENESIS VALIDATOR
+       Jun 05 13:51:56 autonity-devnet-node-1 autonity[2183]: WARN [06-05|13:51:56.595] Please remain tuned to our Telegram/Discord channel for announcements
+    ```
+
+4. Once you can see the above logs, please message @gilfoyle on Discord, or @Yagaraj1 on Telegram with your **Bakerloo UUID** and confirm that you are ready for the Bakerloo genesis. This step is crucial, please don't forget to do it!
+
+Thank you again to all of you for participating in the launch of Bakerloo! 🔥
