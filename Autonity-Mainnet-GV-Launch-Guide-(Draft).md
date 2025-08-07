@@ -42,6 +42,6 @@ Before going through the steps below, please see the **Important Notes** below.
        Jun 05 13:51:56 autonity-devnet-node-1 autonity[2183]: WARN [06-05|13:51:56.595] Please remain tuned to our Telegram/Discord channel for announcements
     ```
 
-4. Once you can see the above logs, please message @gilfoyle on Discord, or @spencercoll1ns on Telegram with your **Mainnet UUID** and confirm that you are ready for Mainnet genesis. This step is crucial, please don't forget to do it!
+4. Once you can see the above logs, please message @spencercoll1ns on Telegram with your **Mainnet UUID** and confirm that you are ready for Mainnet genesis. This step is crucial, please don't forget to do it!
 
 Thank you again to all of you for participating in the launch of Bakerloo! 🔥
