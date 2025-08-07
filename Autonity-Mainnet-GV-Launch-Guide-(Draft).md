@@ -1,5 +1,5 @@
 ## Mainnet GV Launch Guide
-Hi all, the latest Autonity client [INSERT RELEASE VERSION](ADD LINK) and Oracle Server [v0.2.5](https://github.com/autonity/autonity-oracle/releases/tag/v0.2.5) have now been released 🚀 These releases will be used for the genesis of Mainnet!
+Hi all, the latest Autonity client [v1.1.2](https://github.com/autonity/autonity/releases/tag/v1.1.2) and Oracle Server [v0.2.5](https://github.com/autonity/autonity-oracle/releases/tag/v0.2.5) have now been released 🚀 These releases will be used for the genesis of Mainnet!
 
 Please follow the guide below to run your nodes and verify that everything works correctly. Please go through the steps at your earliest convenience before our scheduled call on **12th August, Tuesday**, starting at **12:45 UTC** (see file shared on Discord for the calendar invite), with genesis on the same day at 13:00 UTC.
 
@@ -18,7 +18,7 @@ Before going through the steps below, please see the **Important Notes** below.
 - <DETAILS on TCP port  8546 to make WebSocket RPC connections to the node's connected oracle server>
 
 ### Steps
-1. Ensure you are using the latest Autonity client release [INSERT RELEASE VERSION](INSERT LINK) and Oracle release v0.2.5](https://github.com/autonity/autonity-oracle/releases/tag/v0.2.5). The Autonity Client docker image can be found [here](https://github.com/autonity/autonity/pkgs/container/autonity/476121691?tag=v1.1.1), and binary [here](https://github.com/autonity/autonity/releases/download/v1.1.1/autonity-linux-amd64-1.1.1.tar.gz). The Oracle Server docker image can be found [here](https://github.com/orgs/autonity/packages/container/autonity-oracle-bakerloo/476117392?tag=v0.2.4) (use `make autoracle` to build oracle server from source )
+1. Ensure you are using the latest Autonity client release [v1.1.2](https://github.com/autonity/autonity/releases/tag/v1.1.2) and Oracle release v0.2.5](https://github.com/autonity/autonity-oracle/releases/tag/v0.2.5). The Autonity Client docker image can be found [here](ADD DOCKER IMAGE LINK HERE), and binary [here](https://github.com/autonity/autonity/releases/download/v1.1.2/autonity-linux-amd64-1.1.2.tar.gz). The Oracle Server docker image can be found [here](ADD DOCKER IMAGE LINK) (use `make autoracle` to build oracle server from source )
 
 2. Run the Autonity Client and Oracle Server as per your chosen setup, using the keys and information that you have previously supplied to the team [here](https://github.com/autonity/mainnet-gv-data/blob/master/genesis-validator-data/combined.json). Please see the docs for a refresher if you are unsure, or reach out on Discord in the genesis-validators channel.
     - If using docker, then update value of `pluginDir` as mentioned below in `oracle_config.yml` file. (Docs update soon)
