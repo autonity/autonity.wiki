@@ -21,7 +21,8 @@ Before going through the steps below, please see the **Important Notes** below.
 1. Ensure you are using the latest Autonity client release [v1.1.2](https://github.com/autonity/autonity/releases/tag/v1.1.2) and Oracle release [v0.2.5](https://github.com/autonity/autonity-oracle/releases/tag/v0.2.5). The Autonity Client docker image can be found [here](https://github.com/autonity/autonity/pkgs/container/autonity/480778709?tag=v1.1.2), and binary [here](https://github.com/autonity/autonity/releases/download/v1.1.2/autonity-linux-amd64-1.1.2.tar.gz). The Oracle Server docker image can be found [here](https://github.com/orgs/autonity/packages/container/autonity-oracle/480802171?tag=v0.2.5) (use `make autoracle` to build the oracle server from [source](https://github.com/autonity/autonity-oracle/releases/tag/v0.2.5)).
 
 2. Run the Autonity Client and Oracle Server as per your chosen setup, using the keys and information that you have previously supplied to the team [here](https://github.com/autonity/mainnet-gv-data/blob/master/genesis-validator-data/combined.json). Please see the docs for a refresher if you are unsure, or reach out on Discord in the genesis-validators channel.
-    - If using docker, then update value of `pluginDir` as mentioned below in `oracle_config.yml` file. (Docs update soon)
+    - Ensure no `--bakerloo`, `--piccadilly` flag is present in the validator node config.
+    - If using docker to run oracle server, then update value of `pluginDir` as mentioned below in `oracle_config.yml` file. (Docs update soon)
        ```
         # FOR DOCKER USERS ONLY
         #Set the directory of the data plugins.
