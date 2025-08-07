@@ -30,7 +30,7 @@ Before going through the steps below, please see the **Important Notes** below.
     - Please ensure you have carefully read through the "⚠️  **Important Notes**" section above as it contains crucial information on launching your validators!!
 
 3. If your node is successfully running you should see logs similar to the ones below. Specifically, please ensure you see:
-        - `Local node is detected GENESIS VALIDATOR` indicating your node is indeed a GV and you’re ready to launch mainnet!
+        - `Local node is detected MAINNET GENESIS VALIDATOR` indicating your node is indeed a GV and you’re ready to launch mainnet!
         - The timestamp for genesis is set to `2025-08-12 13:00:00 +0000 UTC`.
 
     If you do not see the above logs, please reach out before the scheduled call.
