@@ -1,7 +1,7 @@
 ## Mainnet GV Launch Guide
 Hi all, the latest Autonity client [INSERT RELEASE VERSION](ADD LINK) and Oracle Server [v0.2.5](https://github.com/autonity/autonity-oracle/releases/tag/v0.2.5) have now been released 🚀 These releases will be used for the genesis of Mainnet!
 
-Please follow the guide below to run your nodes and verify that everything works correctly. Please go through the steps at your earliest convenience before our scheduled call on **12th August, Tuesday**, starting at **12:45 UTC** (see file below for calendar invite), with genesis on the same day at 13:00 UTC.
+Please follow the guide below to run your nodes and verify that everything works correctly. Please go through the steps at your earliest convenience before our scheduled call on **12th August, Tuesday**, starting at **12:45 UTC** (see file shared on Discord for the calendar invite), with genesis on the same day at 13:00 UTC.
 
 Everyone should come to the call with their nodes and Oracle servers already running, and seeing the logs as per Step 3. below - in which case the launch should go very smoothly as we will just have to wait for the genesis timestamp to pass. If you encounter any issues beforehand please don’t hesitate to reach out.
 
