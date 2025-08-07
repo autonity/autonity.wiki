@@ -44,4 +44,4 @@ Before going through the steps below, please see the **Important Notes** below.
 
 4. Once you can see the above logs, please message @spencercoll1ns on Telegram with your **Mainnet UUID** and confirm that you are ready for Mainnet genesis. This step is crucial, please don't forget to do it!
 
-Thank you again to all of you for participating in the launch of Bakerloo! 🔥
+Thank you again to all of you for participating in the launch of Mainnet! 🔥
