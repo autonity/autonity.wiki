@@ -13,7 +13,7 @@ Before going through the steps below, please see the **Important Notes** below.
 - As this launch is for the genesis of Mainnet there is no need to include a network specific flag.
 - A new [configurable parameter](https://github.com/autonity/autonity-oracle/blob/master/config/oracle_config.yml#L7-L10) has been implemented in the Oracle Server `voteBuffer` that prevents the Oracle Server from submitting new oracle values after it has been slashed. This will prevent rapid slashing of stake. By default it is set to 24 hours. 
 - If pausing your validator, you should stay online for at least 120 blocks (i.e. ~2 minutes) after the current epoch end. This is so your validator is able to respond to any [AFD](https://docs.autonity.org/concepts/afd/) [accusations](https://docs.autonity.org/concepts/afd/#accusations) against your validator for the latest epoch.
-- If building the Oracle Server from source, ensure you use `make autoracle` so that it is build correctly for Mainnet. 
+- If building the Oracle Server from source, ensure you use `make autoracle` so that it is built correctly for Mainnet. 
 - As a principle, it is best practice to let the oracle server stay shutdown if it encounters a panic condition, and only restart it once the problem has properly been diagnosed - as opposed to enforcing an automatic restart policy. Shutdowns result in missed rewards, but restarts could result in slashing, as there is a penalty for submitting but not revealing oracle values.
 - INSERT DETAILS on TCP port  8546 to make WebSocket RPC connections to the node's connected oracle server
 
