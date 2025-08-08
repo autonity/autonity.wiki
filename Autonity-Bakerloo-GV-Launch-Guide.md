@@ -43,4 +43,19 @@ Before going through the steps below, please see the **Important Notes** below.
 
 4. Once you can see the above logs, please message @gilfoyle on Discord, or @Yagaraj1 on Telegram with your **Bakerloo UUID** and confirm that you are ready for the Bakerloo genesis. This step is crucial, please don't forget to do it!
 
+### Post genesis Oracle server plugin update
+
+- Once the Autonity Genesis Foundation creates the AMM marketplace for ATN-USDC pair on Autonity blockchain, the
+  foundation will announce to enable the uniswap plugin to source the price of ATN-USDC. 
+- Ensure the `oracle_config.yml` is updated with below values
+```
+   - name: crypto_uniswap                          # required, it is the plugin file name in the plugin directory.
+     scheme: "ws"                                 # "wss" or "ws" please, default value is "wss" for uniswap plugin.
+     endpoint: "replace with your host:port/path"  # Change it with your validator node's web socket RPC endpoint, as the default one isn't for public usage.
+     atnTokenAddress:    "0x7152e69E173D631ee7B8df89b98fd25decb7263D" # Wrapped ATN ERC20 contract address on the target blockchain.
+     usdcTokenAddress:   "0x90488152F52e1aDc63CaA2CDb6Ad84F3AEC1df3E" # Bridged USDC (Mainnet) / USDCx (Bakerloo) ERC20 contract address on the target blockchain.
+     swapAddress:        "0x9709D1709bDE7C59716FE74D3EEad0b1f12D3944" # UniSwap factory contract address on the target blockchain.
+```
+- No need to re-start oracle-server, crytpo_uniswap plugin will load automatically.
+
 Thank you again to all of you for participating in the launch of Bakerloo! 🔥
