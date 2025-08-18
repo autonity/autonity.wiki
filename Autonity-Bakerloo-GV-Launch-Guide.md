@@ -46,6 +46,7 @@ Before going through the steps below, please see the **Important Notes** below.
 ### Post genesis Oracle server plugin update
 
 - Once the Autonity Genesis Foundation creates the AMM marketplace for the ATN-USDC pair on Bakerloo, an announcement will be made to enable the uniswap plugin to source the price of ATN-USDC. 
+- Ensure you are already running at least one of the following plugins as a USDC-USD plugin is required: `crypto_coinbase`, `crypto_kraken`, `crypto_coingecko`, or `forex_yahoofinance`.
 - Ensure the `oracle_config.yml` is updated with the values below (an example configuration already exists so just uncomment it and update the values accordingly):
 ```
    - name: crypto_uniswap                          # required, it is the plugin file name in the plugin directory.
