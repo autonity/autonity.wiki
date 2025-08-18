@@ -46,7 +46,7 @@ Before going through the steps below, please see the **Important Notes** below.
 ### Post genesis Oracle server plugin update
 
 - Once the Autonity Genesis Foundation creates the AMM marketplace for the ATN-USDC pair on Bakerloo, an announcement will be made to enable the uniswap plugin to source the price of ATN-USDC. 
-- Ensure the `oracle_config.yml` is updated with the values below:
+- Ensure the `oracle_config.yml` is updated with the values below (an example configuration already exists so just uncomment it and update the values accordingly):
 ```
    - name: crypto_uniswap                          # required, it is the plugin file name in the plugin directory.
      scheme: "ws"                                 # "wss" or "ws" please, default value is "wss" for uniswap plugin.
