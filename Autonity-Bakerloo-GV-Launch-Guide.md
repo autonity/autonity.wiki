@@ -43,7 +43,7 @@ Before going through the steps below, please see the **Important Notes** below.
 
 4. Once you can see the above logs, please message @gilfoyle on Discord, or @Yagaraj1 on Telegram with your **Bakerloo UUID** and confirm that you are ready for the Bakerloo genesis. This step is crucial, please don't forget to do it!
 
-### Post genesis Oracle server plugin update
+### Bakerloo post-genesis Oracle Server plugin update
 
 - Once the Autonity Genesis Foundation creates the AMM marketplace for the ATN-USDC pair on Bakerloo, an announcement will be made to enable the uniswap plugin to source the price of ATN-USDC. 
 - Ensure you are already running at least one of the following plugins as a USDC-USD plugin is required: `crypto_coinbase`, `crypto_kraken`, `crypto_coingecko`, or `forex_yahoofinance`.
