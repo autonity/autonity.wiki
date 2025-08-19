@@ -57,7 +57,7 @@ Before going through the steps below, please see the **Important Notes** below.
      swapAddress:        "0x9709D1709bDE7C59716FE74D3EEad0b1f12D3944" # UniSwap factory contract address on the target blockchain.
 ```
 - You don’t need to restart your oracle server to load the `crypto_uniswap` plugin with the new configuration. Simply follow these steps:  
-1. Move the `crypto_uniswap` plugin out from your plugin directory, which will immediately stop it on the oracle server.  
-2. Then place the `crypto_uniswap` plugin back into your plugin directory, which will automatically start it with new configs on the oracle server.  
+  1. Move the `crypto_uniswap` plugin out from your plugin directory, which will immediately stop it on the oracle server.  
+  2. Then place the `crypto_uniswap` plugin back into your plugin directory, which will automatically start it with new configs on the oracle server.  
 
 Thank you again to all of you for participating in the launch of Bakerloo! 🔥
