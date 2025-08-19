@@ -59,5 +59,19 @@ Before going through the steps below, please see the **Important Notes** below.
 - You don’t need to restart your oracle server to load the `crypto_uniswap` plugin with the new configuration. Simply follow these steps:  
   1. Move the `crypto_uniswap` plugin out from your plugin directory, which will immediately stop it on the oracle server.  
   2. Then place the `crypto_uniswap` plugin back into your plugin directory, which will automatically start it with new configs on the oracle server.  
+```Shell
+Stopping the plugin, example logs:
+2025-08-19T17:07:15.872+0100 [INFO]  *oracleserver.OracleServer0x09428E8674496e2D1E965402F33A9520c5fCBbE2: removing plugin: name=crypto_uniswap
+2025-08-19T17:07:15.873+0100 [DEBUG] crypto_uniswap.crypto_uniswap: 2025/08/19 17:07:15 [DEBUG] plugin: plugin server: accept unix /tmp/plugin1864795179: use of closed network connection
+2025-08-19T17:07:15.876+0100 [INFO]  crypto_uniswap: plugin process exited: path=./plugins/crypto_plugins/crypto_uniswap pid=111615
+2025-08-19T17:07:15.876+0100 [DEBUG] crypto_uniswap: plugin exited
+2025-08-19T17:07:15.876+0100 [INFO]  crypto_uniswap: plugin exist: name=crypto_uniswap
+Starting the plugin, example logs:
+2025-08-19T17:08:08.067+0100 [INFO]  *oracleserver.OracleServer0x4B07239Bd581d21AEfcdEe0c6dB38070F9A5FD2D: watched plugins fs event: file=plugins/crypto_plugins/crypto_uniswap event=CREATE
+2025-08-19T17:08:08.068+0100 [INFO]  *oracleserver.OracleServer0x4B07239Bd581d21AEfcdEe0c6dB38070F9A5FD2D: new plugin discovered, going to setup it: : crypto_uniswap=-rwxrwxr-x
+2025-08-19T17:08:08.068+0100 [DEBUG] crypto_uniswap: starting plugin: path=./plugins/crypto_plugins/crypto_uniswap args=[./plugins/crypto_plugins/crypto_uniswap]
+2025-08-19T17:08:08.084+0100 [DEBUG] crypto_uniswap.crypto_uniswap: plugin address: address=/tmp/plugin4049782839 network=unix timestamp=2025-08-19T17:08:08.084+0100
+2025-08-19T17:08:08.085+0100 [INFO]  crypto_uniswap: plugin is up and running: name=crypto_uniswap state="{false v0.2.6 wss://127.0.0.1:9966/ [ATN-USDC NTN-USDC NTN-ATN] 0}"
+```
 
 Thank you again to all of you for participating in the launch of Bakerloo! 🔥
