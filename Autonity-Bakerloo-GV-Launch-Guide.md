@@ -56,6 +56,8 @@ Before going through the steps below, please see the **Important Notes** below.
      usdcTokenAddress:   "0x90488152F52e1aDc63CaA2CDb6Ad84F3AEC1df3E" # Bridged USDC (Mainnet) / USDCx (Bakerloo) ERC20 contract address on the target blockchain.
      swapAddress:        "0x9709D1709bDE7C59716FE74D3EEad0b1f12D3944" # UniSwap factory contract address on the target blockchain.
 ```
-- Remember, there is no need to re-start your oracle-server, the `crytpo_uniswap` plugin will load automatically!
+- You don’t need to restart your oracle server to load the `crypto_uniswap` plugin with the new configuration. Simply follow these steps:  
+1. Move the `crypto_uniswap` plugin out from your plugin directory, which will immediately stop it on the oracle server.  
+2. Then place the `crypto_uniswap` plugin back into your plugin directory, which will automatically start it on the oracle server.  
 
 Thank you again to all of you for participating in the launch of Bakerloo! 🔥
